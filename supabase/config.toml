@@ -1,0 +1,7 @@
+project_id = "njzgpleabnintifhrjhv"
+
+[functions.ai-writing]
+verify_jwt = false
+
+[functions.social-downloader]
+verify_jwt = false

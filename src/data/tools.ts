@@ -1,0 +1,357 @@
+import { type ComponentType } from "react";
+import {
+  FileText, FileMinus, FileArchive, FileOutput, FileImage, FileInput,
+  RotateCw, Droplets, Unlock, Lock,
+  ImageDown, Maximize, Crop, ArrowRightLeft, Palette, Eraser, Stamp,
+  FileUp, Camera, CircleDashed, FlipHorizontal,
+  Sparkles, RefreshCw, CheckCheck, AlignLeft,
+  PenTool, Mail, Heading, Languages,
+  FolderSync, FileType, Hash, CaseSensitive,
+  Text, Search, QrCode, Binary,
+  Video, Film, Scissors, Music, Volume2, Timer,
+  Clapperboard, MonitorPlay, Ratio, Layers,
+  FileSignature, ListOrdered, Diff, Code,
+  Wand2, Eye, SunMedium, Contrast,
+  Smile, User, AudioLines, Download, Globe,
+  Table, SlidersHorizontal, BookOpen, Pen, Scissors as ScissorsIcon,
+  Frame, Blend, Braces, DatabaseZap, ScanLine, Rss, ImagePlus, Star,
+  Shield, Microscope, Paintbrush, Ruler, FileSpreadsheet, Presentation,
+  Barcode, GitCompare, Image, AlignCenter, CircleDot, Shuffle,
+  type LucideIcon,
+} from "lucide-react";
+import { YoutubeIcon, TikTokIcon, InstagramIcon, XTwitterIcon, FacebookIcon, RedditIcon, VimeoIcon, SoundCloudIcon } from "@/components/icons/SocialIcons";
+
+export type ToolCategory = "pdf" | "image" | "ai-writing" | "file-text" | "video" | "social";
+
+export interface Tool {
+  id: string;
+  name: string;
+  description: string;
+  category: ToolCategory;
+  icon: ComponentType<any>;
+  isNew?: boolean;
+  isPopular?: boolean;
+  uploadLabel?: string;
+  acceptedFiles?: string;
+  settings?: ToolSetting[];
+}
+
+export interface ToolSetting {
+  id: string;
+  label: string;
+  type: "select" | "number" | "toggle" | "password";
+  options?: string[];
+  defaultValue?: string | number | boolean;
+  min?: number;
+  max?: number;
+  step?: number;
+}
+
+export const categoryMeta: Record<ToolCategory, { label: string; color: string; description: string }> = {
+  pdf: { label: "PDF Tools", color: "pdf", description: "Merge, split, compress and convert PDF files" },
+  image: { label: "Image Tools", color: "image", description: "Resize, compress, convert and edit images" },
+  "ai-writing": { label: "AI Writing", color: "ai-writing", description: "Generate, rewrite and improve text with AI" },
+  "file-text": { label: "File & Text", color: "file-text", description: "Convert files and manipulate text" },
+  video: { label: "Video Tools", color: "video", description: "Convert, trim, compress and edit video files" },
+  social: { label: "Social Media", color: "social", description: "Download videos, audio & posts from social platforms" },
+};
+
+export const tools: Tool[] = [
+  // PDF Tools
+  { id: "merge-pdf", name: "Merge PDF", description: "Combine multiple PDF files into one document", category: "pdf", icon: FileText, isPopular: true, uploadLabel: "Drop PDF files here", acceptedFiles: ".pdf" },
+  { id: "split-pdf", name: "Split PDF", description: "Extract pages from a PDF into separate files", category: "pdf", icon: FileMinus, isPopular: true, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf", settings: [{ id: "pages", label: "Pages to extract", type: "select", options: ["All pages", "Custom range", "Every other page"] }] },
+  { id: "compress-pdf", name: "Compress PDF", description: "Reduce PDF file size while maintaining quality", category: "pdf", icon: FileArchive, isPopular: true, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf", settings: [{ id: "quality", label: "Compression level", type: "select", options: ["Low (smaller file)", "Medium", "High (better quality)"] }] },
+  { id: "pdf-to-word", name: "PDF to Word", description: "Convert PDF documents to editable Word files", category: "pdf", icon: FileOutput, isNew: true, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-to-image", name: "PDF to Image", description: "Convert PDF pages to JPG or PNG images", category: "pdf", icon: FileImage, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf", settings: [{ id: "format", label: "Output format", type: "select", options: ["JPG", "PNG", "WebP"] }] },
+  { id: "word-to-pdf", name: "Word to PDF", description: "Convert Word documents to PDF format", category: "pdf", icon: FileInput, uploadLabel: "Drop a Word file here", acceptedFiles: ".doc,.docx" },
+  { id: "rotate-pdf", name: "Rotate PDF", description: "Rotate PDF pages to any orientation", category: "pdf", icon: RotateCw, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf", settings: [{ id: "angle", label: "Rotation", type: "select", options: ["90° Clockwise", "90° Counter-clockwise", "180°"] }] },
+  { id: "watermark-pdf", name: "Watermark PDF", description: "Add text or image watermarks to PDF files", category: "pdf", icon: Droplets, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "unlock-pdf", name: "Unlock PDF", description: "Remove password protection from PDF files", category: "pdf", icon: Unlock, uploadLabel: "Drop a locked PDF here", acceptedFiles: ".pdf" },
+  { id: "protect-pdf", name: "Protect PDF", description: "Add password protection to PDF files", category: "pdf", icon: Lock, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-to-jpg", name: "PDF to JPG", description: "Convert PDF pages to JPG and download each page as an image", category: "pdf", icon: FileImage, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "jpg-to-pdf", name: "JPG to PDF", description: "Upload images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop JPG images here", acceptedFiles: "image/*" },
+  { id: "pdf-to-excel", name: "PDF to Excel", description: "Convert from PDF to XLSX spreadsheet", category: "pdf", icon: FileSpreadsheet, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-to-powerpoint", name: "PDF to PowerPoint", description: "Upload a PDF and Download as a PowerPoint Presentation", category: "pdf", icon: Presentation, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "powerpoint-to-pdf", name: "PowerPoint to PDF", description: "Upload a PowerPoint presentation and Download as a PDF", category: "pdf", icon: Presentation, uploadLabel: "Drop a PPTX file here", acceptedFiles: ".pptx,.ppt" },
+  { id: "pdf-to-png", name: "PDF to PNG", description: "Convert PDF to PNG and download each page as an image", category: "pdf", icon: FileImage, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "png-to-pdf", name: "PNG to PDF", description: "Upload images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop PNG images here", acceptedFiles: "image/png" },
+  { id: "pdf-page-deleter", name: "PDF Page Deleter", description: "Delete 1 or more pages from a PDF", category: "pdf", icon: FileMinus, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf", settings: [{ id: "pages", label: "Pages to delete (e.g. 1,3,5)", type: "select", options: ["First page", "Last page", "Custom"] }] },
+  { id: "pdf-to-epub", name: "PDF to EPUB", description: "Convert PDF file to EPUB file", category: "pdf", icon: BookOpen, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "epub-to-pdf", name: "EPUB to PDF", description: "Convert EPUB file to PDF file", category: "pdf", icon: FileText, uploadLabel: "Drop an EPUB file here", acceptedFiles: ".epub" },
+  { id: "url-to-pdf", name: "URL to PDF", description: "Enter a URL and receive the PC or mobile web page as a PDF", category: "pdf", icon: Globe, uploadLabel: "Enter a URL below" },
+  { id: "rearrange-pdf", name: "Rearrange PDF", description: "Rearrange pages of PDF file", category: "pdf", icon: Shuffle, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "crop-pdf", name: "Crop PDF", description: "Free PDF cropper", category: "pdf", icon: Crop, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "extract-images-pdf", name: "Extract Images PDF", description: "Download the images from a PDF", category: "pdf", icon: ImageDown, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "extract-text-pdf", name: "Extract Text from PDF", description: "Extract text from PDF document", category: "pdf", icon: FileText, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-to-csv", name: "PDF to CSV", description: "Extract tables from PDF to CSV", category: "pdf", icon: FileSpreadsheet, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-watermark-remove", name: "PDF Watermark Remove", description: "Remove watermark from PDF", category: "pdf", icon: Eraser, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "create-pdf", name: "Create PDF", description: "Free PDF Creator", category: "pdf", icon: FileText },
+  { id: "heic-to-pdf", name: "HEIC to PDF", description: "Upload HEIC images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop HEIC images here", acceptedFiles: ".heic,.heif" },
+  { id: "tiff-to-pdf", name: "TIFF to PDF", description: "Upload TIFF images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop TIFF images here", acceptedFiles: ".tiff,.tif" },
+  { id: "pdf-to-tiff", name: "PDF to TIFF", description: "Convert PDF to TIFF and download each page as an image", category: "pdf", icon: FileImage, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "webp-to-pdf", name: "WebP to PDF", description: "Upload WebP images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop WebP images here", acceptedFiles: "image/webp" },
+  { id: "gif-to-pdf", name: "GIF to PDF", description: "Upload GIF images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop GIF images here", acceptedFiles: "image/gif" },
+  { id: "eps-to-pdf", name: "EPS to PDF", description: "Upload EPS images and receive as a PDF", category: "pdf", icon: FileUp, uploadLabel: "Drop EPS files here", acceptedFiles: ".eps" },
+  { id: "pdf-add-text", name: "Add Text to PDF", description: "Add text to PDF", category: "pdf", icon: Pen, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "annotate-pdf", name: "Annotate PDF", description: "Free PDF Editor — annotate and edit your PDF", category: "pdf", icon: PenTool, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-watermark-image", name: "Add Watermark (Image)", description: "Stamp an image over your PDF", category: "pdf", icon: Stamp, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "pdf-translator", name: "PDF Translator", description: "Translate your PDF", category: "pdf", icon: Languages, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "sign-pdf", name: "eSign PDF", description: "E-sign a PDF with a font or with your signature", category: "pdf", icon: FileSignature, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "mobi-to-pdf", name: "MOBI to PDF", description: "Convert MOBI file to PDF file", category: "pdf", icon: BookOpen, uploadLabel: "Drop a MOBI file here", acceptedFiles: ".mobi" },
+  { id: "pdf-to-mobi", name: "PDF to MOBI", description: "Convert PDF file to MOBI file", category: "pdf", icon: BookOpen, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "azw3-to-pdf", name: "AZW3 to PDF", description: "Convert AZW3 file to PDF file", category: "pdf", icon: BookOpen, uploadLabel: "Drop an AZW3 file here", acceptedFiles: ".azw3" },
+  { id: "pdf-to-azw3", name: "PDF to AZW3", description: "Convert PDF file to AZW3 file", category: "pdf", icon: BookOpen, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+  { id: "ms-outlook-to-pdf", name: "MS Outlook to PDF", description: "Upload a MS Outlook file and Download as a PDF", category: "pdf", icon: Mail, uploadLabel: "Drop an Outlook file here", acceptedFiles: ".msg,.eml" },
+  { id: "pdf-page-numbers", name: "Add Page Numbers", description: "Add page numbers to your PDF document", category: "pdf", icon: ListOrdered, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf", settings: [{ id: "position", label: "Position", type: "select", options: ["Bottom Center", "Bottom Right", "Top Center", "Top Right"] }] },
+  { id: "pdf-sign", name: "Sign PDF", description: "Add your signature to PDF documents", category: "pdf", icon: FileSignature, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+
+  // Image Tools
+  { id: "image-compressor", name: "Image Compressor", description: "Reduce image file size without losing quality", category: "image", icon: ImageDown, isPopular: true, uploadLabel: "Drop images here", acceptedFiles: "image/*", settings: [{ id: "quality", label: "Quality", type: "number", defaultValue: 80 }] },
+  { id: "image-resizer", name: "Image Resizer", description: "Resize images to exact dimensions", category: "image", icon: Maximize, isPopular: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "width", label: "Width (px)", type: "number", defaultValue: 1920 }, { id: "height", label: "Height (px)", type: "number", defaultValue: 1080 }] },
+  { id: "crop-image", name: "Crop Image", description: "Crop images to your desired area", category: "image", icon: Crop, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "image-format-converter", name: "Image Format Converter", description: "Convert images between JPG, PNG, WebP, BMP, GIF, AVIF, TIFF & ICO formats", category: "image", icon: ArrowRightLeft, isNew: true, isPopular: true, uploadLabel: "Drop any image here", acceptedFiles: "image/*", settings: [{ id: "outputFormat", label: "Convert to", type: "select", options: ["JPG", "PNG", "WebP", "BMP", "GIF", "AVIF", "TIFF", "ICO"] }] },
+  { id: "remove-background", name: "Remove Background", description: "Automatically remove image backgrounds", category: "image", icon: Eraser, isPopular: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "add-watermark", name: "Add Watermark", description: "Add text or image watermarks to photos", category: "image", icon: Stamp, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "image-to-pdf", name: "Image to PDF", description: "Convert images into a PDF document", category: "image", icon: FileUp, uploadLabel: "Drop images here", acceptedFiles: "image/*" },
+  { id: "screenshot-to-pdf", name: "Screenshot to PDF", description: "Convert screenshots to PDF format", category: "image", icon: Camera, uploadLabel: "Drop screenshots here", acceptedFiles: "image/*" },
+  { id: "blur-image", name: "Blur Image", description: "Apply blur effects to images or specific areas", category: "image", icon: CircleDashed, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "intensity", label: "Blur intensity", type: "select", options: ["Light", "Medium", "Heavy"] }] },
+  { id: "rotate-flip-image", name: "Rotate / Flip Image", description: "Rotate or flip images horizontally and vertically", category: "image", icon: FlipHorizontal, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "color-picker", name: "Color Picker", description: "Pick colors from any uploaded image", category: "image", icon: Palette, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "image-brightness", name: "Brightness / Contrast", description: "Adjust brightness and contrast of images", category: "image", icon: SunMedium, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "brightness", label: "Brightness", type: "number", defaultValue: 110 }, { id: "contrast", label: "Contrast", type: "number", defaultValue: 110 }] },
+  { id: "image-grayscale", name: "Grayscale Image", description: "Convert images to black and white", category: "image", icon: Contrast, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "image-invert", name: "Invert Colors", description: "Invert all colors in an image", category: "image", icon: Eye, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "meme-generator", name: "Meme Generator", description: "Add top and bottom text to create memes", category: "image", icon: Smile, isNew: true, isPopular: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "profile-picture-maker", name: "Profile Picture Maker", description: "Crop and style images into profile pictures", category: "image", icon: User, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "style", label: "Style", type: "select", options: ["Square", "Circle", "Square + Border", "Circle + Border", "Circle + Grayscale"] }] },
+  { id: "upscale-image", name: "Upscale Image", description: "Increase the resolution of your image with AI", category: "image", icon: Maximize, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "remove-watermark", name: "Remove Watermark", description: "Remove watermark from photo", category: "image", icon: Eraser, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "image-to-text", name: "Image to Text (OCR)", description: "Extract text from any image using OCR", category: "image", icon: FileText, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "compress-image", name: "Compress Image Size", description: "Compress your image file size", category: "image", icon: ImageDown, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "remove-objects", name: "Remove Objects", description: "Remove objects from photo with AI", category: "image", icon: Eraser, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "heic-to-jpg", name: "HEIC to JPG", description: "Convert an iPhone HEIC image to JPG", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a HEIC image here", acceptedFiles: ".heic,.heif" },
+  { id: "blur-background", name: "Blur Background", description: "Blur the background of an image", category: "image", icon: CircleDashed, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "remove-person", name: "Remove Person", description: "Remove a person from photo with AI", category: "image", icon: User, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "unblur-image", name: "Unblur Image", description: "Unblur and sharpen an image", category: "image", icon: Eye, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "cleanup-picture", name: "Cleanup Picture", description: "Clean up and enhance your picture with AI", category: "image", icon: Sparkles, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "webp-to-jpg", name: "WebP to JPG", description: "Convert WebP image to JPG", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a WebP image here", acceptedFiles: "image/webp" },
+  { id: "colorize-photo", name: "Colorize Photo", description: "Colorize your black and white photos with AI", category: "image", icon: Palette, isNew: true, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "combine-images", name: "Combine Images", description: "Combine multiple images into one online", category: "image", icon: Layers, uploadLabel: "Drop images here", acceptedFiles: "image/*" },
+  { id: "transparent-background", name: "Make Background Transparent", description: "Make the background of an image transparent", category: "image", icon: CircleDashed, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "png-to-jpg", name: "PNG to JPG", description: "Convert a PNG image to JPG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "webp-to-png", name: "WebP to PNG", description: "Convert a WebP image to PNG", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a WebP image here", acceptedFiles: "image/webp" },
+  { id: "jpg-to-png", name: "JPG to PNG", description: "Convert a JPG image to PNG", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a JPG image here", acceptedFiles: "image/jpeg" },
+  { id: "png-to-webp", name: "PNG to WebP", description: "Convert a PNG image to WebP", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "jpg-to-webp", name: "JPG to WebP", description: "Convert a JPG image to WebP online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a JPG image here", acceptedFiles: "image/jpeg" },
+  { id: "png-to-svg", name: "PNG to SVG", description: "Convert a PNG image to SVG online", category: "image", icon: Code, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "jpg-to-svg", name: "JPG to SVG", description: "Convert a JPG image to SVG online", category: "image", icon: Code, uploadLabel: "Drop a JPG image here", acceptedFiles: "image/jpeg" },
+  { id: "make-round-image", name: "Make Round Image", description: "Make your image round/circular", category: "image", icon: CircleDot, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "add-text-to-image", name: "Add Text to Image", description: "Easily add text to an image online", category: "image", icon: Pen, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "black-and-white", name: "Black & White", description: "Make your photo black & white", category: "image", icon: Contrast, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "image-splitter", name: "Image Splitter", description: "Cut image into pieces/grid", category: "image", icon: ScissorsIcon, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "cols", label: "Columns", type: "number", defaultValue: 2 }, { id: "rows", label: "Rows", type: "number", defaultValue: 2 }] },
+  { id: "heic-to-png", name: "HEIC to PNG", description: "Convert an iPhone HEIC image to PNG", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a HEIC image here", acceptedFiles: ".heic,.heif" },
+  { id: "add-images", name: "Add Images", description: "Add images on top of another image", category: "image", icon: ImagePlus, uploadLabel: "Drop a background image here", acceptedFiles: "image/*" },
+  { id: "add-border-image", name: "Add Border to Image", description: "Add a border to your image", category: "image", icon: Frame, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "size", label: "Border size (px)", type: "number", defaultValue: 10 }, { id: "color", label: "Color", type: "select", options: ["Black", "White", "Red", "Blue", "Green"] }] },
+  { id: "translate-image", name: "Translate Image", description: "Translate text within your image", category: "image", icon: Languages, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "pixelate-image", name: "Pixelate Image", description: "Pixelate your photo", category: "image", icon: Microscope, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "size", label: "Pixel size", type: "number", defaultValue: 10 }] },
+  { id: "collage-maker", name: "Collage Maker", description: "Create photo collages online", category: "image", icon: Layers, uploadLabel: "Drop images here", acceptedFiles: "image/*" },
+  { id: "svg-to-png", name: "SVG to PNG", description: "Convert a SVG image to PNG free", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop an SVG file here", acceptedFiles: "image/svg+xml" },
+  { id: "flip-image", name: "Flip Image", description: "Flip your image horizontally or vertically", category: "image", icon: FlipHorizontal, uploadLabel: "Drop an image here", acceptedFiles: "image/*", settings: [{ id: "direction", label: "Direction", type: "select", options: ["Horizontal", "Vertical"] }] },
+  { id: "tiff-to-jpg", name: "TIFF to JPG", description: "Convert a TIFF image to JPG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a TIFF image here", acceptedFiles: ".tiff,.tif" },
+  { id: "webp-to-gif", name: "WebP to GIF", description: "Convert a WebP image to GIF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a WebP image here", acceptedFiles: "image/webp" },
+  { id: "png-to-eps", name: "PNG to EPS", description: "Convert a PNG image to EPS online", category: "image", icon: Code, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "png-to-gif", name: "PNG to GIF", description: "Convert a PNG image to GIF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "jpg-to-tiff", name: "JPG to TIFF", description: "Convert a JPG image to TIFF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a JPG image here", acceptedFiles: "image/jpeg" },
+  { id: "eps-to-png", name: "EPS to PNG", description: "Convert an EPS image to PNG", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop an EPS file here", acceptedFiles: ".eps" },
+  { id: "gif-to-jpg", name: "GIF to JPG", description: "Convert a GIF image to JPG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a GIF image here", acceptedFiles: "image/gif" },
+  { id: "gif-to-png", name: "GIF to PNG", description: "Convert a GIF image to PNG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a GIF image here", acceptedFiles: "image/gif" },
+  { id: "gif-to-apng", name: "GIF to APNG", description: "Convert animated GIF image to APNG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a GIF image here", acceptedFiles: "image/gif" },
+  { id: "jpg-to-avif", name: "JPG to AVIF", description: "Convert a JPG image to AVIF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a JPG image here", acceptedFiles: "image/jpeg" },
+  { id: "png-to-avif", name: "PNG to AVIF", description: "Convert a PNG image to AVIF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "psd-to-jpg", name: "PSD to JPG", description: "Convert a PSD image to JPG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PSD file here", acceptedFiles: ".psd" },
+  { id: "psd-to-png", name: "PSD to PNG", description: "Convert a PSD image to PNG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PSD file here", acceptedFiles: ".psd" },
+  { id: "psd-to-svg", name: "PSD to SVG", description: "Convert a PSD image to SVG online", category: "image", icon: Code, uploadLabel: "Drop a PSD file here", acceptedFiles: ".psd" },
+  { id: "tiff-to-png", name: "TIFF to PNG", description: "Convert a TIFF image to PNG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a TIFF image here", acceptedFiles: ".tiff,.tif" },
+  { id: "tiff-to-svg", name: "TIFF to SVG", description: "Convert a TIFF image to SVG online", category: "image", icon: Code, uploadLabel: "Drop a TIFF image here", acceptedFiles: ".tiff,.tif" },
+  { id: "eps-to-jpg", name: "EPS to JPG", description: "Convert an EPS image to JPG online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop an EPS file here", acceptedFiles: ".eps" },
+  { id: "png-to-tiff", name: "PNG to TIFF", description: "Convert a PNG image to TIFF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a PNG image here", acceptedFiles: "image/png" },
+  { id: "eps-to-svg", name: "EPS to SVG", description: "Convert an EPS image to SVG online", category: "image", icon: Code, uploadLabel: "Drop an EPS file here", acceptedFiles: ".eps" },
+  { id: "jpg-to-gif", name: "JPG to GIF", description: "Convert a JPG image to GIF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a JPG image here", acceptedFiles: "image/jpeg" },
+  { id: "webp-to-avif", name: "WebP to AVIF", description: "Convert a WebP image to AVIF online", category: "image", icon: ArrowRightLeft, uploadLabel: "Drop a WebP image here", acceptedFiles: "image/webp" },
+  { id: "view-metadata", name: "View Image Metadata", description: "View metadata information for your image", category: "image", icon: Eye, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  { id: "change-background", name: "Change Background", description: "Change the background of an image", category: "image", icon: Paintbrush, uploadLabel: "Drop an image here", acceptedFiles: "image/*" },
+  {
+    id: "ai-image-generator",
+    name: "AI Image Generator",
+    description: "Generate images from text descriptions",
+    category: "image",
+    icon: FileImage,
+    isPopular: true,
+    isNew: true,
+    settings: [
+      { id: "ratio", label: "Aspect Ratio", type: "select", options: ["1:1 (Square)", "16:9 (Landscape)", "9:16 (Portrait)", "4:3 (Classic)", "3:4 (Social)"] },
+      { id: "provider", label: "Provider", type: "select", options: ["Pollinations (Free)", "Google Gemini (Requires API Key)"], defaultValue: "Google Gemini (Requires API Key)" },
+      { id: "apiKey", label: "Gemini API Key (if using Gemini)", type: "password", defaultValue: "AIzaSyArCroIZmrLdiGfOVwDtN8TQFi10SBywSE" }
+    ]
+  },
+  { id: "gif-to-mp4", name: "GIF to MP4", description: "Convert animated GIF to MP4 online", category: "video", icon: Film, uploadLabel: "Drop a GIF file here", acceptedFiles: "image/gif" },
+
+  // AI Writing Tools
+  { id: "ai-text-generator", name: "AI Text Generator", description: "Generate high-quality text on any topic with AI", category: "ai-writing", icon: Sparkles, isPopular: true, isNew: true },
+  { id: "paragraph-rewriter", name: "Paragraph Rewriter", description: "Rewrite and improve paragraphs with AI", category: "ai-writing", icon: RefreshCw, isPopular: true },
+  { id: "grammar-checker", name: "Grammar Checker", description: "Check and fix grammar errors instantly", category: "ai-writing", icon: CheckCheck },
+  { id: "summarizer", name: "Summarizer", description: "Summarize long texts into key points", category: "ai-writing", icon: AlignLeft, isNew: true },
+  { id: "essay-writer", name: "Essay Writer", description: "Generate structured essays on any topic", category: "ai-writing", icon: PenTool },
+  { id: "email-writer", name: "Email Writer", description: "Compose professional emails quickly with AI", category: "ai-writing", icon: Mail },
+  { id: "headline-generator", name: "Headline Generator", description: "Create catchy headlines and titles", category: "ai-writing", icon: Heading },
+  { id: "headline-generator", name: "Headline Generator", description: "Create catchy headlines and titles", category: "ai-writing", icon: Heading },
+  {
+    id: "ai-translator", name: "AI Translator", description: "Translate text between 200+ languages", category: "ai-writing", icon: Languages, isNew: true,
+    settings: [
+      { id: "source", label: "Source Language", type: "select", options: ["English", "Bengali", "Spanish", "French", "German", "Italian", "Portuguese", "Chinese", "Japanese", "Korean", "Russian", "Arabic", "Hindi", "Turkish", "Dutch", "Polish", "Indonesian", "Vietnamese", "Thai", "Swedish"] },
+      { id: "target", label: "Target Language", type: "select", options: ["English", "Bengali", "Spanish", "French", "German", "Italian", "Portuguese", "Chinese", "Japanese", "Korean", "Russian", "Arabic", "Hindi", "Turkish", "Dutch", "Polish", "Indonesian", "Vietnamese", "Thai", "Swedish"] }
+    ]
+  },
+  { id: "ai-code-generator", name: "AI Code Generator", description: "Generate code snippets in any programming language", category: "ai-writing", icon: Code, isNew: true },
+  { id: "ai-story-writer", name: "Story Writer", description: "Create creative stories and narratives with AI", category: "ai-writing", icon: Wand2 },
+  // New AI Writing Tools
+  { id: "content-improver", name: "Content Improver", description: "Improve your content quality with AI", category: "ai-writing", icon: Sparkles },
+  { id: "paragraph-writer", name: "Paragraph Writer", description: "Write any paragraph with AI assistance", category: "ai-writing", icon: PenTool },
+  { id: "paragraph-completer", name: "Paragraph Completer", description: "Complete unfinished paragraphs with AI", category: "ai-writing", icon: AlignLeft },
+  { id: "grammar-fixer", name: "Grammar Fixer", description: "Easily fix the grammar in any text block", category: "ai-writing", icon: CheckCheck },
+  { id: "sentence-rewriter", name: "Sentence Rewriter", description: "Rewrite sentences for clarity and style", category: "ai-writing", icon: RefreshCw },
+  { id: "article-writer", name: "Article Writer", description: "Create an article from a title with AI", category: "ai-writing", icon: FileText },
+  { id: "content-summarizer", name: "Content Summarizer", description: "Summarize any text content quickly", category: "ai-writing", icon: AlignLeft },
+  { id: "ai-humanizer", name: "AI Humanizer", description: "Make AI text sound more human and natural", category: "ai-writing", icon: User },
+  { id: "tone-of-voice", name: "Tone of Voice", description: "Rewrite text in a different tone of voice", category: "ai-writing", icon: AudioLines },
+  { id: "youtube-script-writer", name: "YouTube Script Writer", description: "Generate a complete YouTube video script", category: "ai-writing", icon: Video },
+  { id: "instagram-caption", name: "Instagram Caption Generator", description: "Generate captions for your Instagram posts", category: "ai-writing", icon: Globe, isNew: true },
+  { id: "explain-it", name: "Explain It", description: "Explain any concept simply (like I'm five)", category: "ai-writing", icon: Heading },
+  { id: "article-generator", name: "Article Generator", description: "AI SEO optimized article generator", category: "ai-writing", icon: FileText, isNew: true },
+  { id: "content-shortener", name: "Content Shortener", description: "Resize and shorten your content with AI", category: "ai-writing", icon: FileMinus },
+  { id: "title-rewriter", name: "Title Rewriter", description: "Rewrite your article title for better impact", category: "ai-writing", icon: Heading },
+  { id: "linkedin-post-generator", name: "LinkedIn Post Generator", description: "Generate LinkedIn posts for your profile", category: "ai-writing", icon: PenTool, isNew: true },
+  { id: "blog-post-generator", name: "Blog Post Generator", description: "AI SEO optimized blog post generator", category: "ai-writing", icon: PenTool },
+  { id: "business-name-generator", name: "Business Name Generator", description: "Generate a business name for your idea", category: "ai-writing", icon: Sparkles },
+  { id: "content-paraphraser", name: "Content Paraphraser", description: "Paraphrase and rewrite any content", category: "ai-writing", icon: RefreshCw },
+  { id: "ai-rephraser", name: "AI Rephraser", description: "Rephrase content with AI intelligence", category: "ai-writing", icon: Wand2 },
+  { id: "blog-post-ideas", name: "Blog Post Ideas", description: "Generate creative blog post ideas", category: "ai-writing", icon: Sparkles },
+  { id: "business-plan-generator", name: "Business Plan Generator", description: "Generate a comprehensive business plan", category: "ai-writing", icon: FileText },
+  { id: "cold-email-writer", name: "Cold Email Writer", description: "Write effective cold emails with AI", category: "ai-writing", icon: Mail },
+  { id: "article-rewriter", name: "Article Rewriter", description: "Rewrite an article with AI", category: "ai-writing", icon: RefreshCw },
+  { id: "meta-description-generator", name: "Meta Description Generator", description: "Generate SEO meta descriptions for articles", category: "ai-writing", icon: Code },
+  { id: "real-estate-description", name: "Real Estate Description", description: "Generate real estate property descriptions", category: "ai-writing", icon: FileText },
+  { id: "ai-detector", name: "AI Detector", description: "Detect if content was written by AI", category: "ai-writing", icon: Eye },
+  { id: "blog-outline-generator", name: "Blog Outline Generator", description: "Write a detailed blog outline with AI", category: "ai-writing", icon: ListOrdered },
+  { id: "post-writer", name: "Post Writer", description: "Generate a blog post with AI", category: "ai-writing", icon: PenTool },
+  { id: "content-planner", name: "Content Planner", description: "Generate a simple content plan with AI", category: "ai-writing", icon: FileText },
+  { id: "twitter-generator", name: "Twitter Generator", description: "Generate Twitter/X posts with AI", category: "ai-writing", icon: Globe },
+  { id: "tiktok-script-writer", name: "TikTok Script Writer", description: "Write engaging TikTok scripts with AI", category: "ai-writing", icon: Video },
+  { id: "content-brief-generator", name: "Content Brief Generator", description: "Generate content brief for your article", category: "ai-writing", icon: FileText },
+  { id: "business-slogan-generator", name: "Business Slogan Generator", description: "Generate a business slogan with AI", category: "ai-writing", icon: Sparkles },
+  { id: "instagram-story-ideas", name: "Instagram Story Ideas", description: "Generate Instagram story ideas with AI", category: "ai-writing", icon: Wand2 },
+  { id: "fb-headline-generator", name: "FB Headline Generator", description: "Generate Facebook ad headlines with AI", category: "ai-writing", icon: Heading },
+  { id: "trivia-generator", name: "Trivia Generator", description: "Generate trivia questions with AI", category: "ai-writing", icon: Sparkles },
+  { id: "press-release-generator", name: "Press Release Generator", description: "Generate a press release with AI", category: "ai-writing", icon: FileText },
+  { id: "podcast-script-writer", name: "Podcast Script Writer", description: "Generate podcast scripts with AI", category: "ai-writing", icon: AudioLines },
+  { id: "faq-generator", name: "FAQ Generator", description: "Generate FAQ sections for a blog or site", category: "ai-writing", icon: FileText },
+  { id: "blog-post-rewriter", name: "Blog Post Rewriter", description: "Rephrase and rewrite blog posts with AI", category: "ai-writing", icon: RefreshCw },
+  { id: "poll-generator", name: "Poll Generator", description: "Generate AI-powered polls and surveys", category: "ai-writing", icon: ListOrdered },
+  { id: "landing-page-copy", name: "Landing Page Copy", description: "Generate compelling landing page copy", category: "ai-writing", icon: FileText },
+  { id: "bill-of-sale", name: "Bill of Sale", description: "Generate a bill of sale document", category: "ai-writing", icon: FileSignature },
+  { id: "purchase-agreement", name: "Purchase Agreement", description: "Generate a purchase agreement with AI", category: "ai-writing", icon: FileSignature },
+  { id: "nda-generator", name: "NDA Generator", description: "Generate an NDA for your business", category: "ai-writing", icon: FileSignature },
+  { id: "privacy-policy-generator", name: "Privacy Policy Generator", description: "Generate a privacy policy for your site", category: "ai-writing", icon: FileSignature },
+  { id: "summarize-youtube", name: "Summarize YouTube", description: "Summarize a YouTube video with AI", category: "ai-writing", icon: Video },
+  { id: "summarize-pdf", name: "Summarize PDF", description: "Summarize a PDF document with AI", category: "pdf", icon: AlignLeft, uploadLabel: "Drop a PDF file here", acceptedFiles: ".pdf" },
+
+  {
+    id: "text-to-speech", name: "Text to Speech", description: "Convert text to lifelike speech", category: "video", icon: AudioLines, isNew: true,
+    settings: [
+      { id: "voice", label: "Voice Model", type: "select", options: ["Brian (Male)", "Amy (Female)", "Emma (Female)", "Geraint (Male)", "Russell (Male)", "Nicole (Female)", "Joey (Male)", "Justin (Male)", "Matthew (Male)", "Ivy (Female)", "Joanna (Female)", "Kendra (Female)", "Kimberly (Female)", "Salli (Female)"] },
+      { id: "speed", label: "Speed", type: "select", options: ["Normal", "Fast", "Slow"] }
+    ]
+  },
+  { id: "ai-transcriber", name: "AI Transcriber", description: "Transcribe audio/video to text", category: "video", icon: FileText, isNew: true, uploadLabel: "Upload Audio/Video", acceptedFiles: "audio/*,video/*" },
+
+  // File & Text Tools
+  { id: "file-converter", name: "File Converter", description: "Convert between common file formats", category: "file-text", icon: FolderSync, isPopular: true, uploadLabel: "Drop a file here" },
+  { id: "text-to-pdf", name: "Text to PDF", description: "Convert plain text into a PDF document", category: "file-text", icon: FileType },
+  { id: "word-counter", name: "Word Counter", description: "Count words, characters and sentences in text", category: "file-text", icon: Hash },
+  { id: "case-converter", name: "Case Converter", description: "Change text to uppercase, lowercase or title case", category: "file-text", icon: CaseSensitive, settings: [{ id: "case", label: "Convert to", type: "select", options: ["UPPERCASE", "lowercase", "Title Case", "Sentence case"] }] },
+  { id: "lorem-ipsum", name: "Lorem Ipsum Generator", description: "Generate placeholder text for designs", category: "file-text", icon: Text, settings: [{ id: "paragraphs", label: "Paragraphs", type: "number", defaultValue: 3 }] },
+  { id: "find-and-replace", name: "Find & Replace", description: "Find and replace text in documents", category: "file-text", icon: Search },
+  { id: "qr-code-generator", name: "QR Code Generator", description: "Generate QR codes from text or URLs", category: "file-text", icon: QrCode, isPopular: true, isNew: true },
+  { id: "base64-encoder", name: "Base64 Encoder", description: "Encode and decode Base64 strings", category: "file-text", icon: Binary },
+  { id: "text-diff", name: "Text Diff", description: "Compare two texts and highlight differences", category: "file-text", icon: Diff },
+  { id: "markdown-to-html", name: "Markdown to HTML", description: "Convert Markdown text to HTML code", category: "file-text", icon: Code },
+  { id: "json-formatter", name: "JSON Formatter", description: "Format and beautify JSON data", category: "file-text", icon: Code },
+  { id: "character-counter", name: "Character Counter", description: "Count characters with and without spaces", category: "file-text", icon: Hash },
+
+  // Video Tools
+  { id: "video-to-gif", name: "Video to GIF", description: "Convert video clips to animated GIF images", category: "video", icon: Film, isPopular: true, isNew: true, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "video-to-mp3", name: "Video to MP3", description: "Extract audio from video files as MP3", category: "video", icon: Music, isPopular: true, isNew: true, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "video-compressor", name: "Video Compressor", description: "Reduce video file size while keeping quality", category: "video", icon: FileArchive, isNew: true, uploadLabel: "Drop a video file here", acceptedFiles: "video/*", settings: [{ id: "quality", label: "Quality", type: "select", options: ["Low (smaller)", "Medium", "High (better quality)"] }] },
+  { id: "video-trimmer", name: "Video Trimmer", description: "Trim and cut video clips to exact length", category: "video", icon: Scissors, isNew: true, uploadLabel: "Drop a video file here", acceptedFiles: "video/*", settings: [{ id: "start", label: "Start Time (sec)", type: "number", defaultValue: 0 }, { id: "duration", label: "Duration (sec)", type: "number", defaultValue: 10 }] },
+  { id: "video-to-mp4", name: "Convert to MP4", description: "Convert any video format to MP4", category: "video", icon: Video, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "video-mute", name: "Mute Video", description: "Remove audio track from video files", category: "video", icon: Volume2, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "video-speed", name: "Video Speed Changer", description: "Speed up or slow down video playback", category: "video", icon: Timer, uploadLabel: "Drop a video file here", acceptedFiles: "video/*", settings: [{ id: "speed", label: "Speed", type: "select", options: ["0.5x (Slow)", "0.75x", "1.5x", "2x (Fast)"] }] },
+  { id: "video-rotate", name: "Rotate Video", description: "Rotate video 90°, 180° or flip", category: "video", icon: RotateCw, uploadLabel: "Drop a video file here", acceptedFiles: "video/*", settings: [{ id: "angle", label: "Rotation", type: "select", options: ["90° Clockwise", "90° Counter-clockwise", "180°", "Flip Horizontal"] }] },
+  { id: "video-thumbnail", name: "Video Thumbnail", description: "Extract thumbnail frames from videos", category: "video", icon: Camera, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "video-merge", name: "Merge Videos", description: "Combine multiple video clips into one", category: "video", icon: Layers, uploadLabel: "Drop video files here", acceptedFiles: "video/*" },
+  { id: "screen-recorder", name: "Screen Recorder", description: "Record your screen directly in the browser", category: "video", icon: MonitorPlay, isPopular: true, isNew: true },
+  { id: "video-aspect-ratio", name: "Change Aspect Ratio", description: "Change video aspect ratio for social media", category: "video", icon: Ratio, uploadLabel: "Drop a video file here", acceptedFiles: "video/*", settings: [{ id: "ratio", label: "Aspect Ratio", type: "select", options: ["16:9 (YouTube)", "9:16 (TikTok/Reels)", "1:1 (Instagram)", "4:3 (Classic)"] }] },
+  { id: "add-audio-to-video", name: "Add Audio to Video", description: "Merge an audio file with a video", category: "video", icon: AudioLines, isNew: true, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  // New Video / Audio Conversion Tools
+  { id: "avi-to-mkv", name: "AVI to MKV", description: "Convert AVI to MKV video", category: "video", icon: Video, uploadLabel: "Drop an AVI file here", acceptedFiles: "video/*,.avi" },
+  { id: "aac-to-wav", name: "AAC to WAV", description: "Convert AAC to WAV audio", category: "video", icon: Music, uploadLabel: "Drop an AAC file here", acceptedFiles: "audio/*,.aac" },
+  { id: "compress-avi", name: "Compress AVI", description: "Compress AVI video files", category: "video", icon: FileArchive, uploadLabel: "Drop an AVI file here", acceptedFiles: "video/*,.avi" },
+  { id: "compress-mkv", name: "Compress MKV", description: "Compress MKV video files", category: "video", icon: FileArchive, uploadLabel: "Drop a MKV file here", acceptedFiles: "video/*,.mkv" },
+  { id: "aac-to-m4r", name: "AAC to M4R", description: "Convert AAC to M4R audio (ringtone)", category: "video", icon: Music, uploadLabel: "Drop an AAC file here", acceptedFiles: "audio/*,.aac" },
+  { id: "aac-to-flac", name: "AAC to FLAC", description: "Convert AAC to FLAC audio", category: "video", icon: Music, uploadLabel: "Drop an AAC file here", acceptedFiles: "audio/*,.aac" },
+  { id: "mp4-to-mp3", name: "MP4 to MP3", description: "Convert MP4 to MP3 audio", category: "video", icon: Music, isPopular: true, uploadLabel: "Drop an MP4 file here", acceptedFiles: "video/*" },
+  { id: "extract-audio", name: "Extract Audio from Video", description: "Extract audio track from any video", category: "video", icon: Music, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "mov-to-mp4", name: "MOV to MP4", description: "Convert MOV to MP4 video", category: "video", icon: Video, uploadLabel: "Drop a MOV file here", acceptedFiles: "video/*,.mov" },
+  { id: "resize-video", name: "Resize Video", description: "Resize a video's resolution and maintain aspect ratio", category: "video", icon: Maximize, uploadLabel: "Drop a video file here", acceptedFiles: "video/*", settings: [{ id: "width", label: "Width (px)", type: "number", defaultValue: 1280 }, { id: "height", label: "Height (px)", type: "number", defaultValue: 720 }] },
+  { id: "m4a-to-mp3", name: "M4A to MP3", description: "Convert M4A to MP3 audio", category: "video", icon: Music, uploadLabel: "Drop an M4A file here", acceptedFiles: "audio/*,.m4a" },
+  { id: "add-subtitles", name: "Add Subtitles", description: "Add subtitles or captions to video", category: "video", icon: FileText, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "video-to-webp", name: "Video to WebP", description: "Convert a video file to WebP format", category: "video", icon: Film, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "mp4-to-gif", name: "MP4 to GIF", description: "Convert MP4 to animated GIF", category: "video", icon: Film, isPopular: true, uploadLabel: "Drop an MP4 file here", acceptedFiles: "video/*" },
+  { id: "mp4-to-avi", name: "MP4 to AVI", description: "Convert MP4 to AVI video", category: "video", icon: Video, uploadLabel: "Drop an MP4 file here", acceptedFiles: "video/*" },
+  { id: "webm-to-mp4", name: "WEBM to MP4", description: "Convert WEBM to MP4 video", category: "video", icon: Video, uploadLabel: "Drop a WEBM file here", acceptedFiles: "video/*,.webm" },
+  { id: "mkv-to-mp4", name: "MKV to MP4", description: "Convert MKV to MP4 video", category: "video", icon: Video, uploadLabel: "Drop a MKV file here", acceptedFiles: "video/*,.mkv" },
+  { id: "ogg-to-mp3", name: "OGG to MP3", description: "Convert OGG to MP3 audio", category: "video", icon: Music, uploadLabel: "Drop an OGG file here", acceptedFiles: "audio/*,.ogg" },
+  { id: "video-to-text", name: "Video to Text", description: "Transcribe video content to text", category: "video", icon: FileText, isNew: true, uploadLabel: "Drop a video file here", acceptedFiles: "video/*" },
+  { id: "audio-to-text", name: "Audio to Text", description: "Transcribe audio files to text", category: "video", icon: FileText, isNew: true, uploadLabel: "Drop an audio file here", acceptedFiles: "audio/*" },
+  { id: "youtube-transcript", name: "YouTube Transcript", description: "Extract transcript from a YouTube video", category: "video", icon: Video },
+  { id: "youtube-to-text", name: "YouTube to Text", description: "Convert YouTube video content to text", category: "video", icon: FileText },
+
+  // Social Media Downloaders
+  { id: "youtube-downloader", name: "YouTube Downloader", description: "Download videos and audio from YouTube", category: "social", icon: YoutubeIcon, isPopular: true, isNew: true },
+  { id: "tiktok-downloader", name: "TikTok Downloader", description: "Download TikTok videos without watermark", category: "social", icon: TikTokIcon, isPopular: true, isNew: true },
+  { id: "instagram-downloader", name: "Instagram Downloader", description: "Download Instagram reels, posts and stories", category: "social", icon: InstagramIcon, isNew: true },
+  { id: "twitter-downloader", name: "X (Twitter) Downloader", description: "Download videos and media from X / Twitter", category: "social", icon: XTwitterIcon, isNew: true },
+  { id: "facebook-downloader", name: "Facebook Downloader", description: "Download Facebook videos, reels and posts", category: "social", icon: FacebookIcon, isNew: true },
+  { id: "reddit-downloader", name: "Reddit Downloader", description: "Download Reddit videos and media", category: "social", icon: RedditIcon, isNew: true },
+  { id: "vimeo-downloader", name: "Vimeo Downloader", description: "Download Vimeo videos in HD quality", category: "social", icon: VimeoIcon, isNew: true },
+  { id: "soundcloud-downloader", name: "SoundCloud Downloader", description: "Download music and audio from SoundCloud", category: "social", icon: SoundCloudIcon, isNew: true },
+  { id: "other-social-downloader", name: "Other Platforms", description: "Download from Pinterest, Tumblr, Dailymotion & more", category: "social", icon: Globe, isNew: true },
+
+  // Converter Tools
+  { id: "excel-to-pdf", name: "Excel to PDF", description: "Convert Excel to PDF", category: "file-text", icon: FileSpreadsheet, uploadLabel: "Drop an Excel file here", acceptedFiles: ".xlsx,.xls,.csv" },
+  { id: "csv-to-excel", name: "CSV to Excel", description: "Convert CSV to Excel spreadsheet", category: "file-text", icon: FileSpreadsheet, uploadLabel: "Drop a CSV file here", acceptedFiles: ".csv" },
+  { id: "split-excel", name: "Split Excel", description: "Split into one or multiple Excel files", category: "file-text", icon: Scissors, uploadLabel: "Drop an Excel file here", acceptedFiles: ".xlsx,.xls" },
+  { id: "xml-to-excel", name: "XML to Excel", description: "Convert XML to Excel spreadsheet", category: "file-text", icon: FileSpreadsheet, uploadLabel: "Drop an XML file here", acceptedFiles: ".xml" },
+  { id: "split-csv", name: "Split CSV", description: "Split CSV into one or multiple files", category: "file-text", icon: Scissors, uploadLabel: "Drop a CSV file here", acceptedFiles: ".csv" },
+  { id: "json-to-xml", name: "JSON to XML", description: "Convert JSON to XML format", category: "file-text", icon: ArrowRightLeft, uploadLabel: "Drop a JSON file here", acceptedFiles: ".json" },
+  { id: "excel-to-csv", name: "Excel to CSV", description: "Convert Excel to CSV format", category: "file-text", icon: FileSpreadsheet, uploadLabel: "Drop an Excel file here", acceptedFiles: ".xlsx,.xls" },
+  { id: "xml-to-csv", name: "XML to CSV", description: "Convert XML to CSV format", category: "file-text", icon: ArrowRightLeft, uploadLabel: "Drop an XML file here", acceptedFiles: ".xml" },
+  { id: "csv-to-json", name: "CSV to JSON", description: "Convert CSV to JSON format", category: "file-text", icon: ArrowRightLeft, uploadLabel: "Drop a CSV file here", acceptedFiles: ".csv" },
+  { id: "excel-to-xml", name: "Excel to XML", description: "Convert Excel to XML format", category: "file-text", icon: FileSpreadsheet, uploadLabel: "Drop an Excel file here", acceptedFiles: ".xlsx,.xls" },
+  { id: "xml-to-json", name: "XML to JSON", description: "Convert XML to JSON format", category: "file-text", icon: ArrowRightLeft, uploadLabel: "Drop an XML file here", acceptedFiles: ".xml" },
+  { id: "csv-to-xml", name: "CSV to XML", description: "Convert CSV to XML format", category: "file-text", icon: ArrowRightLeft, uploadLabel: "Drop a CSV file here", acceptedFiles: ".csv" },
+];
+
+
+export const getToolsByCategory = (category: ToolCategory) => tools.filter(t => t.category === category);
+export const getPopularTools = () => tools.filter(t => t.isPopular);
+export const getNewTools = () => tools.filter(t => t.isNew);
+export const getToolById = (id: string) => tools.find(t => t.id === id);

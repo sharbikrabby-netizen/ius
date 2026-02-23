@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isolation Debugger</title>
+</head>
+
+<body>
+    <h1>Debug Info</h1>
+    <p><strong>Cross Origin Isolated:</strong> <span id="coi">Checking...</span></p>
+    <p><strong>SharedArrayBuffer Support:</strong> <span id="sab">Checking...</span></p>
+    <p><strong>ffmpeg-core.js:</strong> <span id="js">Checking...</span></p>
+    <p><strong>ffmpeg-core.wasm:</strong> <span id="wasm">Checking...</span></p>
+    <p><strong>ffmpeg-core.worker.js:</strong> <span id="worker">Checking...</span></p>
+
+    <script src="/coi-serviceworker.js"></script>
+    <script>
+        document.getElementById('coi').textContent = window.crossOriginIsolated ? 'YES (Success)' : 'NO (Fail)';
+        document.getElementById('coi').style.color = window.crossOriginIsolated ? 'green' : 'red';
+
+        document.getElementById('sab').textContent = typeof SharedArrayBuffer !== 'undefined' ? 'YES (Success)' : 'NO (Fail)';
+        document.getElementById('sab').style.color = typeof SharedArrayBuffer !== 'undefined' ? 'green' : 'red';
+
+        async function checkFile(path, id) {
+            try {
+                const response = await fetch(path);
+                if (response.ok) {
+                    const contentType = response.headers.get('content-type');
+                    document.getElementById(id).textContent = `OK (${response.status}) - Type: ${contentType}`;
+                    document.getElementById(id).style.color = 'green';
+                } else {
+                    document.getElementById(id).textContent = `FAIL (${response.status})`;
+                    document.getElementById(id).style.color = 'red';
+                }
+            } catch (e) {
+                document.getElementById(id).textContent = `ERROR: ${e.message}`;
+                document.getElementById(id).style.color = 'red';
+            }
+        }
+
+        checkFile('/ffmpeg-core.js', 'js');
+        checkFile('/ffmpeg-core.wasm', 'wasm');
+        checkFile('/ffmpeg-core.worker.js', 'worker');
+    </script>
+</body>
+
+</html>
